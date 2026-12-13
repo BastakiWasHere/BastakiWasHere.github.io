@@ -1,0 +1,16 @@
+﻿field,type,meaning
+id,integer,Unique GeoNames record identifier.
+name,text,Primary name as stored in GeoNames.
+asciiName,text,"GeoNames' plaintext ASCII name, which can be a transliteration."
+aliases,JSON array,"Names split from the convenience alternate names field, trimmed and exactly deduplicated."
+arabicNames,JSON array,Primary or alternate labels that contain at least one Arabic-script letter.
+hasArabic,boolean,True if arabicNames contains at least one label.
+lat,decimal,"Latitude from GeoNames in decimal degrees, WGS84."
+lon,decimal,"Longitude from GeoNames in decimal degrees, WGS84."
+featureCode,text,GeoNames feature code within class P. PPL means populated place and PPLX means section of a populated place.
+featureLabel,text,English feature label from the GeoNames feature code lookup.
+admin1Source,text,Unmodified GeoNames admin1 code. Blank and 00 refer to unassigned records in this snapshot.
+emirateCode,text,"Recognized admin1 code, or unknown for unmapped codes."
+emirate,text,"Emirate from the lookup, or Unassigned. Coordinates do not substitute for missing codes."
+modifiedDate,date,GeoNames last modification date. It does not establish the age of the place or name.
+sourceUrl,URL,"Link to the live GeoNames record, which may change after the download."

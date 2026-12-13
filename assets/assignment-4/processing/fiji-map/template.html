@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What GeoNames records in the UAE | Bastaki Spatial Notes</title>
+<!--
+@@LEAFLET_LICENSE@@
+-->
+<style>
+/*
+@@FONT_LICENSES@@
+*/
+@@FONT_CSS@@
+@@LEAFLET_CSS@@
+@@MAP_CSS@@
+</style>
+</head>
+<body>
+<main>
+  <header class="page-title">
+    <div class="page-topline">
+      <p class="eyebrow">BASTAKI SPATIAL NOTES</p>
+      <nav class="map-nav" id="map-nav" aria-label="Assignment 4 maps" hidden>
+        <a href="index.html">Write-up</a>
+        <a id="names-area" href="names-map.html">Open this area in the Names map</a>
+      </nav>
+    </div>
+    <h1>What GeoNames records in the UAE</h1>
+    <p>See what leads in each equal-area hexagon, then change its size to test the result.</p>
+  </header>
+  <section class="explorer" aria-labelledby="view-title">
+    <div class="toolbar">
+      <div role="group" aria-label="Map view" class="view-buttons">
+        <button type="button" id="hex-mode" aria-pressed="true">Hexagon map</button>
+        <button type="button" id="point-mode" aria-pressed="false">Schools and hotels</button>
+      </div>
+      <div class="example-cells" id="example-cells" role="group" aria-label="Map examples" aria-describedby="example-explanation">
+        <span id="example-explanation" class="sr-only">Examples start from the default feature set.</span>
+        <button type="button" data-example="6,8" data-study aria-controls="scale-study" aria-expanded="false">Compare hex sizes at Masafi</button>
+        <button type="button" data-example="2,8">Dubai · hotels</button>
+        <button type="button" data-example="2,8" data-omit="HTL">Dubai without hotels</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <div class="map-region">
+        <section id="scale-study" class="scale-study" aria-labelledby="scale-title" hidden>
+          <div class="scale-heading">
+            <h2 id="scale-title" tabindex="-1">Same place, three scales</h2>
+            <button type="button" id="close-scale" aria-label="Close Masafi comparison">Close</button>
+          </div>
+          <p>Choose a radius. The white dot marks Masafi, and the filters stay fixed.</p>
+          <div id="scale-results" class="scale-results" role="group" aria-label="Compare hexagon radii">
+            <button type="button" data-radius="6" aria-pressed="false"></button>
+            <button type="button" data-radius="12" aria-pressed="true"></button>
+            <button type="button" data-radius="24" aria-pressed="false"></button>
+          </div>
+          <p id="scale-delta" aria-live="polite"></p>
+        </section>
+        <div class="map-frame">
+          <p id="map-description" class="sr-only">Use the map zoom buttons or choose a hexagon from the inspector to view counts.</p>
+          <div id="map" role="region" aria-label="Interactive UAE map" aria-describedby="map-description"></div>
+        </div>
+        <div class="readout" id="stats" aria-live="polite"></div>
+        <div class="map-tools" role="group" aria-label="Map display and sharing">
+          <label>Basemap <select id="basemap">
+            <option value="outline">Outline · offline</option>
+            <option value="street">Street · online</option>
+            <option value="satellite">Satellite · online</option>
+          </select></label>
+          <button type="button" id="reset">Reset view</button>
+          <button type="button" id="copy-hex-view">Copy view link</button>
+        </div>
+        <div id="hex-share" class="share-feedback">
+          <p id="hex-share-status" role="status"></p>
+          <input id="hex-share-url" type="url" aria-label="Link to this map view" readonly hidden>
+        </div>
+        <p id="tile-status" class="tile-status" role="status" hidden></p>
+      </div>
+      <div class="guide">
+        <h2 id="view-title">Features by hexagon</h2>
+        <p class="method" id="method"></p>
+        <div id="hex-tools" class="hex-tools">
+          <label class="picker" id="display-label">Color by <select id="display">
+            <option value="dominance">Most frequent type</option>
+            <option value="count">Number of records</option>
+          </select></label>
+          <label class="picker">Hexagon radius <select id="radius">
+            <option value="6">6 km</option><option value="12" selected>12 km</option><option value="24">24 km</option>
+          </select></label>
+          <label class="picker">Minimum per cell <select id="minimum">
+            <option value="1">1 record</option><option value="2" selected>2 records</option><option value="5">5 records</option>
+          </select></label>
+        </div>
+        <ul id="count-key" aria-label="Records per hexagon legend" hidden></ul>
+        <div class="layer-heading" aria-hidden="true">
+          <span>Feature layers</span><span>UAE total</span>
+        </div>
+        <div id="filters" role="group" aria-label="Visible feature types"></div>
+        <p class="tie-key" id="tie-key"><span aria-hidden="true"></span> Two or more types tie for first</p>
+        <label class="picker" id="extra-label">Add feature <select id="extra"></select></label>
+        <p id="limit" role="status" hidden></p>
+        <div class="inspect-tools">
+          <label id="hex-inspect-label" class="picker">Inspect hexagon <select id="hex-inspect"></select></label>
+          <label id="point-tools" class="picker" hidden>Inspect point <select id="point-inspect"></select></label>
+        </div>
+        <p id="point-reading" class="method point-reading" hidden>Dubai contains 1,072 of the 1,577 hotel records in the country file. Switch off hotels to see where the school records appear on their own.</p>
+      </div>
+    </div>
+    <p id="inspection-live" class="sr-only" role="status"></p>
+  </section>
+  <p class="map-caption">GeoNames records reflect contributions and classification choices. Hexagons summarize counts of the selected feature codes. Point symbols represent individual records. The outline is embedded for offline use. Street and satellite imagery need an internet connection.</p>
+  <p class="sources">Sources <a href="https://download.geonames.org/export/dump/AE.zip">GeoNames UAE archive</a> · <a href="https://download.geonames.org/export/dump/readme.txt">File format</a> · <a href="https://www.geonames.org/export/codes.html">Feature codes</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_admin_0_countries.geojson">Natural Earth</a> · <span id="snapshot"></span></p>
+  <details class="prompt-log" id="prompt-log">
+    <summary>How the Fiji exercise informed the UAE map</summary>
+    <p>David Wrisley’s classroom demonstration moved from dataset exploration to a two-layer point map, then to hexagons drawn from the full national file. The blocks summarize the UAE adaptations, with the original project instruction quoted in step five.</p>
+    <h2>1. Explore the full source file</h2>
+    <pre><code>Profile the full UAE GeoNames country file. Count distinct records and feature codes. Check common and rare features, recurring elements in the recorded names, and how often elevation is populated.</code></pre>
+    <p>The UAE file yielded 8,584 records across 182 feature codes. Common codes include sections of populated places (1,983), hotels (1,577) and wells (542). After removing diacritics, 279 of 291 primary wadi names begin with <em>Wadi</em> and 123 of 132 mountain names begin with <em>Jabal</em>. The separate elevation field is filled for 262 records. The DEM field has 8,166 usable values after excluding 418 sentinel values. One record uses the waterfall code, <a href="https://www.geonames.org/8019342/">Wurayah Waterfall</a>.</p>
+    <h2>2. Compare two categories in the point map</h2>
+    <pre><code>Map only the exact SCH and HTL feature codes. Give schools and hotels their own toggle, symbols, and counts.</code></pre>
+    <p>The two toggles show the exact <code>SCH</code> and <code>HTL</code> codes in the UAE file, 143 schools and 1,577 hotels. This school layer excludes records assigned other codes, including colleges. Dubai accounts for 1,072 of the recorded hotels. Overlapping symbols prompted a second view that can be compared by cell.</p>
+    <h2>3. Check the map against its geographic context</h2>
+    <pre><code>Make the point layers available over a street map and Esri satellite imagery. Keep a coastline visible without an internet connection.</code></pre>
+    <p>Street and satellite options offer urban context when online. The embedded Natural Earth outline is the default for a visible coastline and a working map after download.</p>
+    <h2>4. Return to all records and group them by area</h2>
+    <pre><code>Restore the full UAE source file and aggregate each point into an equal-area hexagon. Show ties and let readers see how the minimum count affects the map.</code></pre>
+    <p>The full UAE file drives the selector. Choose a 6, 12, or 24 km center-to-corner radius in an equal-area projection centered at 24° N, 54° E. The default radius is 12 km and cells need two selected records. Changing the radius redraws the grid around the same locations. It can move records into and out of a cell.</p>
+    <p>With the starting eight codes, mountains lead at Masafi in the 6 km grid (8 of 17 records). Wadis lead at 12 km (15 of 41) and 24 km (63 of 201). From 6 to 12 km, twelve wadi records enter and one leaves. A larger cell can lose records where the grid boundaries shift. <a href="https://www.geonames.org/291501/">GeoNames Masafi record</a></p>
+    <h2>5. Compare up to eight feature types</h2>
+    <p>Your project brief included the instruction below. The classroom demonstration informed the downloadable version with up to eight competing feature codes.</p>
+    <pre><code>i want a dominant feature map for up to a couple of features if possible</code></pre>
+    <pre><code>Let readers compare up to eight feature codes. Embed the records, map code, and outline in a single downloadable HTML file.</code></pre>
+    <p>The final view begins with eight human and physical feature codes and allows substitutions. Stripes preserve ties. Central Dubai has 622 hotel records out of 739. Turn hotels off and the same cell is led by sections of populated places, 70 out of 117. Near Masafi, wadi leads 15 to 13 populated places. Switch to <strong>Number of records</strong> to see how differently the busiest cells read when color shows a total.</p>
+  </details>
+  <noscript><p>Enable JavaScript to explore the map.</p></noscript>
+</main>
+<script type="application/json" id="embedded-records">@@DATA@@</script>
+<script type="application/json" id="embedded-outline">@@GEOMETRY@@</script>
+<script>
+@@LEAFLET_JS@@
+@@VIEW_LINKS_JS@@
+@@HEX_JS@@
+@@APP@@
+</script>
+</body>
+</html>

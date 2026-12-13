@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A searchable map of the names GeoNames records for places in the United Arab Emirates.">
+  <meta name="theme-color" content="#faf9f6">
+  <title>UAE Names Map · Bastaki Spatial Notes</title>
+  <link rel="stylesheet" href="../assets/assignment-4/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/assignment-4/vendor/leaflet.css">
+  <link rel="stylesheet" href="../assets/assignment-4/atlas.css">
+  <link rel="stylesheet" href="../assets/assignment-4/story.css">
+  <link rel="stylesheet" href="../assets/assignment-4/names-ui.css">
+  <script defer src="../assets/assignment-4/vendor/leaflet.js"></script>
+  <script defer src="../assets/assignment-4/data/map-data.js"></script>
+  <script defer src="../assets/assignment-4/data/outline.js"></script>
+  <script defer src="../assets/assignment-4/view-links.js"></script>
+  <script defer src="../assets/assignment-4/atlas.js"></script>
+  <style>
+    .names-title { margin-bottom:20px }
+    .names-title h1 { font-size:clamp(2.5rem,5.8vw,5rem); line-height:1; margin-bottom:12px }
+    .names-title .eyebrow { margin-bottom:9px }
+    .names-title .hero-copy { max-width:600px }
+    .names-footer { flex-wrap:wrap }
+  </style>
+</head>
+<body class="story-name-page">
+  <a href="#main" class="skip">Skip to map</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">BASTAKI <span>SPATIAL NOTES</span></a>
+    <nav aria-label="Assignment maps">
+      <a href="index.html">Assignment</a>
+      <a href="uae-feature-hex-map.html">Fiji example</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wide atlas" id="atlas" aria-labelledby="page-title">
+      <header class="names-title">
+        <p class="eyebrow">Assignment 04 <span>·</span> Names map</p>
+        <h1 id="page-title">UAE <em>place names</em></h1>
+        <p class="hero-copy">Try Abu Dhabi in both scripts, or compare naming coverage in Abu Dhabi and Sharjah.</p>
+      </header>
+      <h2 class="sr-only">Interactive map and results</h2>
+      <div class="atlas-frame">
+        <div class="toolbar">
+          <form id="search-form" class="search" role="search">
+            <label for="query">Search recorded names</label>
+            <div class="search-line"><input type="search" id="query" dir="auto" placeholder="Abu Dhabi or أبوظبي" autocomplete="off" required><button type="submit" class="primary">Find</button></div>
+          </form>
+          <div class="field"><label for="emirate">Emirate</label><select id="emirate"><option value="all">All emirates</option></select></div>
+          <div class="field scope-field"><label for="scope">Records included</label><select id="scope"><option value="all">All class P records</option><option value="ppl">PPL only</option><option value="without-pplx">Without PPLX</option><option value="without-cohort">Without Mar 14</option></select></div>
+        </div>
+        <div class="explore-strip">
+          <div class="examples" aria-label="Example searches">
+            <span class="eyebrow">Try</span>
+            <div class="example-pair" role="group" aria-label="Abu Dhabi in both scripts">
+              <button type="button" class="example" data-example="latin">Abu Dhabi</button>
+              <button type="button" class="example" data-example="arabic" lang="ar" dir="rtl">أبوظبي</button>
+            </div>
+            <div class="example-pair" role="group" aria-label="Nahwa in both scripts">
+              <button type="button" class="example" data-example="gap-latin">Nahwa</button>
+              <button type="button" class="example" data-example="gap-arabic" lang="ar" dir="rtl">النحوة</button>
+            </div>
+          </div>
+          <div class="compare-actions">
+            <button type="button" id="compare" class="example compare-button" aria-pressed="false" aria-controls="comparison-panel">Compare Abu Dhabi &amp; Sharjah</button>
+          </div>
+        </div>
+        <div class="map-settings">
+          <details class="map-view-options">
+            <summary>Map layers</summary>
+            <div class="map-view-fields">
+              <label for="point-view">Map view
+                <select id="point-view">
+                  <option value="coverage">Arabic-script coverage</option>
+                  <option value="date">March 14, 2024 edit date</option>
+                  <option value="names">Many spellings</option>
+                  <option value="dominant">Dominant place type</option>
+                </select>
+              </label>
+              <label for="basemap">Basemap
+                <select id="basemap">
+                  <option value="light">Street map</option>
+                  <option value="satellite">Satellite</option>
+                  <option value="outline">Outline · offline</option>
+                </select>
+              </label>
+            </div>
+          </details>
+          <button type="button" id="reset" class="quiet-button">Reset map</button>
+        </div>
+        <div id="comparison-panel" class="comparison-panel" aria-label="Abu Dhabi and Sharjah coverage" hidden>
+          <div class="comparison-controls">
+            <strong>Arabic-script coverage</strong>
+            <span id="comparison-current" class="comparison-current"></span>
+            <div class="comparison-options" role="group" aria-label="Compare by records included">
+              <button type="button" data-comparison-scope="all" aria-pressed="true">All records</button>
+              <button type="button" data-comparison-scope="ppl" aria-pressed="false">PPL only</button>
+              <button type="button" data-comparison-scope="without-pplx" aria-pressed="false">Exclude PPLX</button>
+              <button type="button" data-comparison-scope="without-cohort" aria-pressed="false">Exclude March 14 group</button>
+            </div>
+            <p id="comparison-note" role="status"></p>
+          </div>
+          <div class="comparison-count"><span>Abu Dhabi</span><strong id="comparison-abudhabi"></strong><div class="comparison-meter" aria-hidden="true"></div><small id="comparison-abudhabi-total"></small></div>
+          <div class="comparison-count"><span>Sharjah</span><strong id="comparison-sharjah"></strong><div class="comparison-meter" aria-hidden="true"></div><small id="comparison-sharjah-total"></small></div>
+        </div>
+        <div class="atlas-main">
+          <div id="map" role="region" aria-label="Interactive map of UAE populated places"></div>
+          <div class="legend-panel" role="region" aria-label="Legend and search results">
+            <div class="legend">
+              <h3>Map legend</h3>
+              <p class="scope-text" id="scope-text">Loading UAE records…</p>
+              <div class="legend-row"><i id="view-swatch-0" class="dot filled" aria-hidden="true"></i><span id="view-label-0">Arabic-script label recorded</span><strong id="present-count">—</strong></div>
+              <div class="legend-row"><i id="view-swatch-1" class="dot hollow" aria-hidden="true"></i><span id="view-label-1">Arabic-script label missing</span><strong id="missing-count">—</strong></div>
+              <div class="legend-row" id="view-extra" hidden><i id="view-swatch-2" class="dot hollow" aria-hidden="true"></i><span id="view-label-2"></span><strong id="view-extra-count">—</strong></div>
+              <div class="legend-row"><i class="dot active" aria-hidden="true"></i><span>Selected record</span></div>
+              <p class="legend-note" id="view-note">A missing label means the name fields in this GeoNames snapshot have no Arabic-script entry for that ID.</p>
+              <div id="grid-inspector" class="grid-inspector" hidden>
+                <label for="grid-cell">Inspect a square</label>
+                <select id="grid-cell"><option value="">Choose a square</option></select>
+              </div>
+            </div>
+            <div class="search-summary">
+              <h3>Search results</h3>
+              <div id="search-status" tabindex="-1" role="status" aria-live="polite">Search a name or select a point on the map.</div>
+              <div id="record-detail"></div>
+              <ul id="results" aria-label="Search results"></ul>
+              <button id="more-results" class="quiet-button" type="button" hidden>More results</button>
+              <div class="result-navigation"><a class="search-return" href="#query">Back to search</a><a href="#map">Show map</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="view-actions" role="group" aria-label="Map links">
+          <a id="open-hex-area" class="quiet-button" href="uae-feature-hex-map.html">Open this area in the hex map</a>
+          <button type="button" class="quiet-button" id="copy-view">Copy view link</button>
+          <input type="url" id="view-link" aria-label="Link to this map view" readonly hidden>
+          <span id="view-link-status" role="status"></span>
+        </div>
+        <p id="tile-note" role="status" class="map-caption" hidden>Online tiles are unavailable. The embedded outline, source points and search still work.</p>
+      </div>
+      <p class="map-caption">Circles mark GeoNames records from the UAE export retrieved on 10 December 2026. The dominant-type view compares counts in squares. <a href="index.html#findings">Read the findings</a> · <a href="index.html#downloads">Get the data and definitions</a></p>
+      <noscript><p>Enable JavaScript to use the map. <a href="index.html#downloads">Download the records</a>.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer names-footer"><a href="index.html">Back to Assignment 4</a><span>Data &amp; Human Space · Fall 2026</span></footer>
+</body>
+</html>

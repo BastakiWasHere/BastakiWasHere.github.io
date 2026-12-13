@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A searchable map of the names GeoNames records for places in the United Arab Emirates.">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Which UAE Can You Find? · Bastaki Spatial Notes</title>
+  <link rel="stylesheet" href="../assets/assignment-4/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/assignment-4/vendor/leaflet.css">
+  <link rel="stylesheet" href="../assets/assignment-4/atlas.css">
+  <link rel="stylesheet" href="../assets/assignment-4/story.css">
+  <link rel="stylesheet" href="../assets/assignment-4/names-ui.css">
+  <script defer src="../assets/assignment-4/vendor/leaflet.js"></script>
+  <script defer src="../assets/assignment-4/data/map-data.js"></script>
+  <script defer src="../assets/assignment-4/data/outline.js"></script>
+  <script defer src="../assets/assignment-4/view-links.js"></script>
+  <script defer src="../assets/assignment-4/atlas.js"></script>
+</head>
+<body class="story-page">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="../index.html">BASTAKI <span>SPATIAL NOTES</span></a>
+    <nav aria-label="Page sections"><a href="#atlas">Map</a><a href="#findings">Findings</a><a href="#downloads">Data</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wide story-hero">
+        <div>
+          <p class="eyebrow">Assignment 04 <span>·</span> Data and Human Space</p>
+          <h1 id="page-title">Which UAE <em>can you find?</em></h1>
+          <p class="hero-copy">Search in Arabic or Latin script, then change which records count to see why Abu Dhabi and Sharjah trade places.</p>
+          <div class="story-actions">
+            <a class="story-primary" href="#atlas">Search place names <span aria-hidden="true">↓</span></a>
+            <a class="story-secondary" href="uae-feature-hex-map.html">Open hex map <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-search-example">
+          <p class="eyebrow">Try one place in two scripts</p>
+          <div class="hero-example-links">
+            <a href="names-map.html?q=Abu+Dhabi&amp;id=292968#atlas">Abu Dhabi <span aria-hidden="true">↗</span></a>
+            <a href="names-map.html?q=%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A&amp;id=292968#atlas"><bdi lang="ar" dir="rtl">أبوظبي</bdi> <span aria-hidden="true">↗</span></a>
+          </div>
+          <p>Both searches open GeoNames record 292968.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wide atlas" id="atlas" aria-labelledby="atlas-title">
+      <div class="atlas-top">
+        <h2 id="atlas-title">Find UAE place names</h2>
+        <a class="story-map-link" href="names-map.html">Open the Names map on its own <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="atlas-frame">
+        <div class="toolbar">
+          <form id="search-form" class="search" role="search">
+            <label for="query">Search recorded names</label>
+            <div class="search-line"><input type="search" id="query" dir="auto" placeholder="Abu Dhabi or أبوظبي" autocomplete="off" required><button type="submit" class="primary">Find</button></div>
+          </form>
+          <div class="field"><label for="emirate">Emirate</label><select id="emirate"><option value="all">All emirates</option></select></div>
+          <div class="field scope-field"><label for="scope">Records included</label><select id="scope"><option value="all">All class P records</option><option value="ppl">PPL only</option><option value="without-pplx">Without PPLX</option><option value="without-cohort">Without Mar 14</option></select></div>
+        </div>
+        <div class="explore-strip">
+          <div class="examples" aria-label="Example searches">
+            <span class="eyebrow">Try</span>
+            <div class="example-pair" role="group" aria-label="Abu Dhabi in both scripts">
+              <button type="button" class="example" data-example="latin">Abu Dhabi</button>
+              <button type="button" class="example" data-example="arabic" lang="ar" dir="rtl">أبوظبي</button>
+            </div>
+            <div class="example-pair" role="group" aria-label="Nahwa in both scripts">
+              <button type="button" class="example" data-example="gap-latin">Nahwa</button>
+              <button type="button" class="example" data-example="gap-arabic" lang="ar" dir="rtl">النحوة</button>
+            </div>
+          </div>
+          <div class="compare-actions">
+            <button type="button" id="compare" class="example compare-button" aria-pressed="false" aria-controls="comparison-panel">Compare Abu Dhabi &amp; Sharjah</button>
+          </div>
+        </div>
+        <div class="map-settings">
+          <details class="map-view-options">
+            <summary>Map layers</summary>
+            <div class="map-view-fields">
+              <label for="point-view">Map view
+                <select id="point-view">
+                  <option value="coverage">Arabic-script coverage</option>
+                  <option value="date">March 14, 2024 edit date</option>
+                  <option value="names">Many spellings</option>
+                  <option value="dominant">Dominant place type</option>
+                </select>
+              </label>
+              <label for="basemap">Basemap
+                <select id="basemap">
+                  <option value="light">Street map</option>
+                  <option value="satellite">Satellite</option>
+                  <option value="outline">Outline · offline</option>
+                </select>
+              </label>
+            </div>
+          </details>
+          <button type="button" id="reset" class="quiet-button">Reset map</button>
+        </div>
+        <div id="comparison-panel" class="comparison-panel" aria-label="Abu Dhabi and Sharjah coverage" hidden>
+          <div class="comparison-controls">
+            <strong>Arabic-script coverage</strong>
+            <span id="comparison-current" class="comparison-current"></span>
+            <div class="comparison-options" role="group" aria-label="Compare by records included">
+              <button type="button" data-comparison-scope="all" aria-pressed="true">All records</button>
+              <button type="button" data-comparison-scope="ppl" aria-pressed="false">PPL only</button>
+              <button type="button" data-comparison-scope="without-pplx" aria-pressed="false">Exclude PPLX</button>
+              <button type="button" data-comparison-scope="without-cohort" aria-pressed="false">Exclude March 14 group</button>
+            </div>
+            <p id="comparison-note" role="status"></p>
+          </div>
+          <div class="comparison-count"><span>Abu Dhabi</span><strong id="comparison-abudhabi"></strong><div class="comparison-meter" aria-hidden="true"></div><small id="comparison-abudhabi-total"></small></div>
+          <div class="comparison-count"><span>Sharjah</span><strong id="comparison-sharjah"></strong><div class="comparison-meter" aria-hidden="true"></div><small id="comparison-sharjah-total"></small></div>
+        </div>
+        <div class="atlas-main">
+          <div id="map" role="region" aria-label="Interactive map of UAE populated places"></div>
+          <div class="legend-panel" role="region" aria-label="Legend and search results">
+            <div class="legend">
+              <h3>Map legend</h3>
+              <p class="scope-text" id="scope-text">Loading UAE records…</p>
+              <div class="legend-row"><i id="view-swatch-0" class="dot filled" aria-hidden="true"></i><span id="view-label-0">Arabic-script label recorded</span><strong id="present-count">—</strong></div>
+              <div class="legend-row"><i id="view-swatch-1" class="dot hollow" aria-hidden="true"></i><span id="view-label-1">Arabic-script label missing</span><strong id="missing-count">—</strong></div>
+              <div class="legend-row" id="view-extra" hidden><i id="view-swatch-2" class="dot hollow" aria-hidden="true"></i><span id="view-label-2"></span><strong id="view-extra-count">—</strong></div>
+              <div class="legend-row"><i class="dot active" aria-hidden="true"></i><span>Selected record</span></div>
+              <p class="legend-note" id="view-note">A missing label means the name fields in this GeoNames snapshot have no Arabic-script entry for that ID.</p>
+              <div id="grid-inspector" class="grid-inspector" hidden>
+                <label for="grid-cell">Inspect a square</label>
+                <select id="grid-cell"><option value="">Choose a square</option></select>
+              </div>
+            </div>
+            <div class="search-summary">
+              <h3>Search results</h3>
+              <div id="search-status" tabindex="-1" role="status" aria-live="polite">Search a name or select a point on the map.</div>
+              <div id="record-detail"></div>
+              <ul id="results" aria-label="Search results"></ul>
+              <button id="more-results" class="quiet-button" type="button" hidden>More results</button>
+              <div class="result-navigation"><a class="search-return" href="#query">Back to search</a><a href="#map">Show map</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="view-actions" role="group" aria-label="Map links">
+          <a id="open-hex-area" class="quiet-button" href="uae-feature-hex-map.html">Open this area in the hex map</a>
+          <button type="button" class="quiet-button" id="copy-view">Copy view link</button>
+          <input type="url" id="view-link" aria-label="Link to this map view" readonly hidden>
+          <span id="view-link-status" role="status"></span>
+        </div>
+        <p id="tile-note" role="status" class="map-caption" hidden>Online tiles are unavailable. The embedded outline, source points and search still work.</p>
+      </div>
+      <p class="map-caption">Circles mark individual GeoNames records. The dominant-type view groups records into squares. Try the Abu Dhabi and Sharjah comparison and switch the record type to see how their order changes. <a href="#downloads">Get the data and definitions</a> or <a href="#fiji-workflow">see the UAE hex map</a>.</p>
+      <noscript><p>Enable JavaScript for map search and filters. The article and downloadable data are available below.</p></noscript>
+    </section>
+
+    <div class="story-body">
+      <nav class="story-contents" aria-label="Write-up sections">
+        <p class="eyebrow">In the write-up</p>
+        <ul>
+          <li><a href="#question">Research question</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#findings">Findings</a></li>
+          <li><a href="#design">Prompts and revisions</a></li>
+          <li><a href="#fiji-workflow">Fiji exercise</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#downloads">Source files</a></li>
+        </ul>
+      </nav>
+      <article class="reading" aria-label="Assignment write-up">
+      <section id="question">
+  <h2>Where does a search go quiet?</h2>
+  <p>A search box can make a real place seem to disappear. Type <bdi>Abu Dhabi</bdi>, then <bdi lang="ar" dir="rtl">أبوظبي</bdi>. Both names lead to the capital’s GeoNames record, ID 292968. Now try <bdi>Nahwa</bdi> and <bdi lang="ar" dir="rtl">النحوة</bdi>. This edition of GeoNames stores Nahwa with several Latin-script variants, including <bdi>Naḩwah</bdi>. It has zero Arabic-script labels. A reader can find the dot by clicking it or by typing a recorded Latin spelling. Typing the Arabic name produces a different experience, even though the point is still on the map. Sharjah Police uses that Arabic name in its account of a visit to the area. <a href="https://www.geonames.org/292968/">Abu Dhabi record</a> · <a href="https://www.geonames.org/291265/">Nahwa record</a> · <a href="https://sharjah24.ae/ar/Articles/2026/04/21/AL042">Sharjah Police report</a></p>
+  <p><strong>How does Arabic-script name coverage vary among UAE populated-place records in GeoNames, and how does the mix of features shape that pattern?</strong> I chose the UAE to test names I know and to let readers begin with the spelling they already use. Both searches look up names on the same records.</p>
+  <p>UAE place-name work already makes a distinction between a place and its written forms. The UAE National Atlas describes efforts to document pronunciation and history. Abu Dhabi’s Onwani standard retains variants and specifies how to render names in Roman script. The UK Permanent Committee on Geographical Names distinguishes familiar Latin spellings from systematic romanizations. <a href="https://atlas.fgic.gov.ae/uaeatlas/MapsAndGazetteer/Gazetteer?lang=en">UAE National Atlas gazetteer</a> · <a href="https://jawdah.qcc.abudhabi.ae/en/Registration/QCCServices/Services/STD/ISGL/ISGL-LIST/TR-506-1.pdf#page=14">Onwani naming policy, §2.8</a> · <a href="https://assets.publishing.service.gov.uk/media/650462d86771b9000dfdab6d/PCGN_Toponymic_Factfile-UAE.pdf#page=2">UAE Toponymic Factfile, pp. 2–3</a></p>
+  <p>Mark Shockley’s study of Dhaid in Sharjah puts that distinction in context. The GeoNames record stores <bdi>Dhaid</bdi>, <bdi>Adh Dhayd</bdi>, <bdi lang="ar" dir="rtl">الذيد</bdi> and <bdi lang="fa" dir="rtl">ذید</bdi>. The live record tags the last two as Arabic and Persian. The country file lacks those tags, so both spellings pass the same script test. <a href="https://www.openbookpublishers.com/books/10.11647/obp.0411/chapters/10.11647/obp.0411.01">Shockley, <em>The Dhaid Oasis</em></a> · <a href="https://www.geonames.org/292953/">Dhaid record</a></p>
+  <p>The <strong>Wikimapia area</strong> link opens the selected coordinates on another map. Try it when the Arabic-script lookup for Nahwa comes up empty. The coverage figures use only the GeoNames labels. <a href="https://wikimapia.org/#lang=en&amp;lat=25.268220&amp;lon=56.280130&amp;z=15&amp;m=w" target="_blank" rel="noopener">Explore Nahwa’s surroundings</a> · <a href="https://wikimapia.org/about/">About Wikimapia</a></p>
+</section>
+
+<section id="method">
+  <h2>What I counted</h2>
+  <p>The analysis starts with the GeoNames <code>AE.zip</code> country export downloaded on 10 December 2026. The file has <strong>8,584 rows</strong>. I selected the <strong>2,406 rows in feature class P</strong>, which includes cities, villages, sections of populated places and several other feature codes related to settlement. The unit is a distinct GeoNames ID. A district and its enclosing city can have separate records because the database gives them separate IDs. All IDs were unique in the downloaded file. Two IDs may still represent the same place in the world, so the counts describe records. <a href="https://download.geonames.org/export/dump/AE.zip">Country export</a> · <a href="https://download.geonames.org/export/dump/readme.txt">GeoNames file specification</a> · <a href="https://www.geonames.org/export/codes.html">Feature code definitions</a></p>
+  <p>For each row, I checked the primary name and the comma-separated alternate names. A record qualifies as having an Arabic-script label when any of those labels contains a Unicode letter whose character name starts with <code>ARABIC</code>. This is a script test. It also accepts Arabic-script spellings in languages that share the alphabet. The classification uses the text in the country file, where the alternate name column collects variants without per-name language tags. The ASCII field can help someone search, while the original spellings remain available as evidence in the record. The measure counts each qualified ID once, however many variants it stores. <a href="https://download.geonames.org/export/dump/readme.txt">GeoNames name fields</a></p>
+  <p>I grouped records by GeoNames’ first administrative code and used its code table to label the emirates. Five records with blank or unmapped codes remain in the national total and appear in an unassigned group. I then repeated the calculation with the single feature code <code>PPL</code>, the ordinary populated-place category. This narrower check removes separately coded capitals, administrative seats, sections and other special types. For both calculations, the numerator counts qualifying records with Arabic-script coverage and the denominator counts all eligible records in the group. The downloadable rows and method let a reader reconstruct both calculations. <a href="https://download.geonames.org/export/dump/admin1CodesASCII.txt">Administrative code lookup</a> · <a href="https://www.geonames.org/export/codes.html">P and PPL definitions</a></p>
+</section>
+
+<section id="findings">
+  <h2>The result changes when we change which records count</h2>
+  <p>Across all feature class P records, <strong>1,893 of 2,406</strong> contain at least one Arabic-script label, or <strong>78.7%</strong>. In this snapshot, alternate names account for every positive result. There are <strong>513</strong> records for which an Arabic-script query has no recorded alias to match. The national figure looks high, but the chart’s side-by-side rates make it easier to see where different kinds of records are doing the work.</p>
+  <div class="tiles"><div><strong>78.7%</strong><span>All populated-place records · 1,893 of 2,406</span></div>
+            <div><strong>23.0%</strong><span>PPL only · 90 of 391</span></div></div>
+<figure class="coverage-figure" aria-labelledby="coverage-caption">
+<figcaption id="coverage-caption"><strong>Arabic-script coverage by emirate</strong><span>Labels show records with an Arabic-script name, total eligible records, and the share.</span></figcaption>
+<div class="chart"><div class="chart-key"><span>All populated-place records</span><span>PPL only</span></div>
+<div class="chart-row"><span class="chart-name">Abu Dhabi</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:93.9%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>1,701/1,812 · 93.9%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:11.6%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>13/112 · 11.6%</span></div>
+</div></div>
+<div class="chart-row"><span class="chart-name">Ajman</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:39.4%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>13/33 · 39.4%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:0%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>0/6 · 0.0%</span></div>
+</div></div>
+<div class="chart-row"><span class="chart-name">Dubai</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:50.0%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>80/160 · 50.0%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:31.8%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>7/22 · 31.8%</span></div>
+</div></div>
+<div class="chart-row"><span class="chart-name">Fujairah</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:26.5%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>22/83 · 26.5%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:25.0%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>19/76 · 25.0%</span></div>
+</div></div>
+<div class="chart-row"><span class="chart-name">Ras Al Khaimah</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:22.4%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>34/152 · 22.4%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:24.8%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>30/121 · 24.8%</span></div>
+</div></div>
+<div class="chart-row"><span class="chart-name">Sharjah</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:6.6%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>8/122 · 6.6%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:18.9%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>7/37 · 18.9%</span></div>
+</div></div>
+<div class="chart-row"><span class="chart-name">Umm Al Quwain</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:87.2%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>34/39 · 87.2%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:81.3%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>13/16 · 81.3%</span></div>
+</div></div>
+<div class="chart-row"><span class="chart-name">Unassigned</span><div class="bar-group">
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar" style="--value:20.0%"></span></span><span class="bar-value"><span class="sr-only">All populated-place records. </span>1/5 · 20.0%</span></div>
+<div class="bar-line"><span class="track" aria-hidden="true"><span class="bar narrow" style="--value:100.0%"></span></span><span class="bar-value"><span class="sr-only">PPL only. </span>1/1 · 100.0%</span></div>
+</div></div>
+</div></figure>
+  <p>The starkest example is Abu Dhabi. Its coverage in the broad group is <strong>1,701 of 1,812 (93.9%)</strong>. In the narrower PPL group, that drops to <strong>13 of 112 (11.6%)</strong>. Sharjah goes in the opposite direction, from <strong>8 of 122 (6.6%)</strong> across all P records to <strong>7 of 37 (18.9%)</strong> among PPL alone. The order of those two emirates reverses. Open <a href="names-map.html?region=comparison">Compare Abu Dhabi &amp; Sharjah</a> and select <strong>PPL only</strong> to see the ranking flip. Nationally, the same restriction gives <strong>90 of 391 (23.0%)</strong>. A large variation in the chart is therefore tied to the question of what is counted as a populated-place record.</p>
+  <p>Neighborhood sections explain the reversal. In GeoNames they carry the code <code>PPLX</code>. Abu Dhabi has Arabic-script labels on <strong>1,687 of 1,699</strong> such records, while Sharjah has them on <strong>0 of 82</strong>. <a href="names-map.html?region=comparison&amp;scope=without-pplx">Excluding only <code>PPLX</code></a> already puts Sharjah ahead at <strong>8 of 40 (20.0%)</strong> versus Abu Dhabi’s <strong>14 of 113 (12.4%)</strong>. One section, <bdi>E13</bdi>, stores <bdi lang="ar" dir="rtl">شرق 13</bdi> and counts alongside the capital in the broad view. <a href="https://www.geonames.org/12749790/e13.html">GeoNames E13 record</a></p>
+  <p>Of Abu Dhabi’s 1,699 section records, 1,676 share a last-modified date of 14 March 2024. This group represents a larger share of the UAE’s labeled records than of all its populated-place records.</p>
+  <figure class="cohort-chart" aria-labelledby="cohort-chart-caption">
+    <figcaption id="cohort-chart-caption"><strong>Share of UAE records from Abu Dhabi’s March 14, 2024 group</strong></figcaption>
+    <div class="cohort-row">
+      <span>All populated-place records</span><strong>1,676 of 2,406 · 69.7%</strong>
+      <span class="track" aria-hidden="true"><span class="bar" style="--value:69.7%"></span></span>
+    </div>
+    <div class="cohort-row">
+      <span>Records with Arabic-script labels</span><strong>1,671 of 1,893 · 88.3%</strong>
+      <span class="track" aria-hidden="true"><span class="bar" style="--value:88.3%"></span></span>
+    </div>
+  </figure>
+  <p><a href="names-map.html?scope=without-cohort">Removing only that date group</a> drops national coverage to <strong>222 of 730 (30.4%)</strong>. Abu Dhabi still leads Sharjah, at 30 of 136 (22.1%) versus 8 of 122 (6.6%). The date records the latest change. The reason these records share a date remains unknown. <a href="names-map.html?view=date">Open the March 14 layer</a></p>
+  <p>It is still useful to compare two records with the same code. In eastern Sharjah, <bdi>Khawr Fakkan</bdi> and <bdi lang="ar" dir="rtl">مدينة خور فكان</bdi> lead to record 291696, a <code>PPL</code> entry. Nearby Nahwa is also <code>PPL</code>, and its searchable labels in the snapshot are all Latin-script. Umm Al Quwain is another reminder to inspect denominators. It shows 13 out of 16 in the narrow set. One record changes that share by over six percentage points. The chart includes counts to make the difference between a small set and a much larger inventory visible. <a href="https://www.geonames.org/291696/">Khawr Fakkan record</a> · <a href="https://www.geonames.org/291265/">Nahwa record</a></p>
+</section>
+
+<section id="design">
+  <h2>From a list of names to a map people can use</h2>
+  <p>The map locates clusters, and the paired chart shows the denominator for each rate. A result exposes the stored names, feature code and ID so readers can check a match at the source. <a href="https://webgis-book.gishub.org/book/chapter09.html">Web GIS map-design reading</a> · <a href="https://leafletjs.com/reference.html">Leaflet reference</a></p>
+  <p>In <em>Prompt Cartography</em>, Muehlenhaus treats the cartographer as the director of the map’s purpose and audience. His second chapter calls for precise design instructions. “Make both scripts searchable” became two tests. Equivalent searches should open the same GeoNames ID, and the live legend should match the source counts under the same filters. Gandhi’s validation guidance informed the separate browser checks and source recalculation. <a href="https://www.routledge.com/Prompt-Cartography-Interactive-Web-Map-Design-with-LLMs/Muehlenhaus/p/book/9781041354758">Muehlenhaus, <em>Prompt Cartography</em>, chs. 1–2</a> · <a href="https://www.promptcartography.com/labs/private2/2/">Revision log companion</a> · <a href="https://courses.spatialthoughts.com/agentic-coding-geospatial.html#25-validation-and-export">Gandhi, validation and export</a></p>
+  
+<h3>Prompts, outputs, and the design decision</h3>
+<div class="design-versions">
+  <figure>
+    <a href="../assets/assignment-4/figures/map-draft.png" target="_blank" rel="noopener"><img src="../assets/assignment-4/figures/map-draft.png" alt="First national Leaflet draft with dense points and a fixed legend" loading="lazy"></a>
+    <figcaption><strong>First map.</strong> Two marker colors showed the national pattern, but dense points drew attention away from individual names.</figcaption>
+  </figure>
+  <figure>
+    <a href="../assets/assignment-4/figures/map-revised.png" target="_blank" rel="noopener"><img src="../assets/assignment-4/figures/map-revised.png" alt="Revised Leaflet draft showing Arabic search, the active legend and a GeoNames record" loading="lazy"></a>
+    <figcaption><strong>Revised map.</strong> Search led to the stored names and record ID, with the active count visible beside the map.</figcaption>
+  </figure>
+</div>
+<details><summary>Data prompt · From the ZIP to reviewable records</summary><pre><code>Download and date the source files. Define which populated-place records qualify, how script coverage is identified, and how unknown administrative codes and duplicate IDs are handled. Verify example searches against the source records. Check whether the finding holds if you narrow the feature types. Include a downloadable CSV, data dictionary, source links, and enough detail to reproduce the key numbers.</code></pre>
+<p><strong>Output.</strong> A reproducible table with 2,406 eligible records, each flagged for Arabic script. <strong>Decision.</strong> Count each GeoNames ID once, keep unassigned emirates visible and test the narrower PPL set. <a href="../assets/assignment-4/processing/build_data.py">Data builder</a></p></details>
+<details><summary>Prompt 1 · National map prototype</summary><pre><code>Build a first-pass Leaflet view of all UAE GeoNames populated places. Fit the extent to the records. Use teal for places with an Arabic-script label and a muted marker for the other records, with a legend and a popup that shows a name. Start with this simple view so I can inspect how the national pattern reads at normal zoom.</code></pre>
+<p><strong>Output.</strong> The first map showed two coverage categories and name popups. <strong>Decision.</strong> Keep the national overview and revise the map so readers can test a name in either script.</p></details>
+<details><summary>Prompt 2 · Search and filters</summary><pre><code>Revise the first map into a search-first page for Bastaki Spatial Notes. The wide map gives Abu Dhabi&#x27;s dense points too much visual weight. Let readers toggle between all populated-place records and PPL only, with the active count and missing-label legend beside the map. Make the first action a verified two-script search, then point the reader to a paired coverage chart with denominators. Keep gaps searchable in the Latin script and explain them as gaps in the snapshot. Make the search and the resulting record details usable by keyboard, including without clicking a marker.</code></pre>
+<p><strong>Output.</strong> The revised map added bilingual search, live legend counts and record links. <strong>Decision.</strong> Keep it as the opening view. The reader can reproduce a lookup and then change the record type to see the ranking flip.</p></details>
+<details><summary>Prompt 3 · Dominant place type (excerpt)</summary><pre><code>i want a dominant feature map for up to a couple of features if possible</code></pre>
+<p><strong>Output.</strong> A grid comparing PPL and PPLX counts. <strong>Decision.</strong> Keep it optional, with ties visible and single-record squares left blank.</p></details>
+<details><summary>Prompt 4 · Separate the two maps (excerpt)</summary><pre><code>maybe you can add differeintations of the map like the fiji example alone and the names one alone and think freely</code></pre>
+<p><strong>Output.</strong> Two focused pages with links that carry the current location across. <strong>Decision.</strong> Give readers separate entry points for looking up a name and testing how hex size changes a result.</p></details>
+<h3>Two critiques of the instructor’s draft maps</h3>
+<p>I compared the instructor’s maps using the same brief with GPT-6.1 Terra and GPT-6.2 Astra. Terra traced the India map’s different totals for plotted points and the full dataset. Astra found that the UAE map counts enabled categories even where the swipe divider hides their markers. Both highlighted mobile layout and keyboard access. The UAE example showed how useful a focused comparison could be. I carried that idea into a record-type switch with both counts visible. Readers can reach a record through the search results.</p>
+<details><summary>See the two instructor maps we evaluated</summary>
+  <div class="design-versions instructor-versions">
+    <figure><a href="https://djwrisley.github.io/DHS/assets/maps/india_toponymic_suffixes.html"><img src="../assets/assignment-4/figures/instructor-india.jpg" alt="Instructor’s India place-name suffix map with category layers and a legend" loading="lazy"></a><figcaption><strong>India suffixes.</strong> Category layers made a pattern easy to isolate. The critique pointed to the need for clear counts. <a href="https://djwrisley.github.io/DHS/assets/maps/india_toponymic_suffixes.html">Original by David Wrisley</a></figcaption></figure>
+    <figure><a href="https://djwrisley.github.io/DHS/assets/maps/uae_topographic_lexicon_swipe_map.html"><img src="../assets/assignment-4/figures/instructor-uae.jpg" alt="Instructor’s UAE place-name map with a swipe divider between water and landform vocabulary" loading="lazy"></a><figcaption><strong>UAE topographic vocabulary.</strong> The swipe showed the appeal of a two-way comparison. The record-type buttons make mine usable by keyboard. <a href="https://djwrisley.github.io/DHS/assets/maps/uae_topographic_lexicon_swipe_map.html">Original by David Wrisley</a></figcaption></figure>
+  </div>
+</details>
+<p><a href="../assets/assignment-4/reviews/critique-two.txt">GPT-6.1 Terra and shared brief</a> · <a href="../assets/assignment-4/reviews/critique-astra.txt">GPT-6.2 Astra</a> · <a href="../assets/assignment-4/reviews/critique-one.txt">Initial design review</a></p>
+
+</section>
+
+<section id="fiji-workflow">
+  <h2>From the Fiji exercise to a UAE hex map</h2>
+  <p>I adapted the instructor’s Fiji prompts to the full UAE file, which contains 8,584 records across 182 feature codes. After removing diacritics, 279 of 291 primary wadi names begin with <em>Wadi</em>, and 123 of 132 mountain names begin with <em>Jabal</em>. The two-layer draft used 143 school records and 1,577 hotel records. Dubai accounts for 1,072 of those hotels (68.0%). <a href="https://www.geonames.org/export/codes.html">GeoNames feature codes</a></p>
+  <p>I then mapped eight feature types from the full file in equal-area hexagons. The default radius is 12 km, with at least two eligible records per cell. Color shows the leading type, and stripes show a tie. At Masafi, mountains lead at 6 km and wadis lead at 12 and 24 km. <a href="uae-feature-hex-map.html?study=masafi">Try the scale comparison</a></p>
+  <div class="design-versions">
+    <figure>
+      <a href="../assets/assignment-4/figures/fiji-uae-points.webp"><img src="../assets/assignment-4/figures/fiji-uae-points.webp" alt="UAE point map with separate hotel and school layers and dense clusters around Dubai" loading="lazy"></a>
+      <figcaption><strong>Point draft.</strong> Switch school and hotel records on or off. Select the image to enlarge it.</figcaption>
+    </figure>
+    <figure>
+      <a href="../assets/assignment-4/figures/fiji-uae-hex.webp"><img src="../assets/assignment-4/figures/fiji-uae-hex.webp" alt="UAE feature map with colored hexagons showing which selected feature type is most common in each cell" loading="lazy"></a>
+      <figcaption><strong>Hex map.</strong> Select a cell to see its counts. Select the image to enlarge it.</figcaption>
+    </figure>
+  </div>
+  <p><a href="uae-feature-hex-map.html">Open the map and prompt log</a> · <a href="uae-feature-hex-map.html" download>Download the standalone HTML</a></p>
+</section>
+
+<section id="reflection">
+  <h2>What the map makes visible</h2>
+  <p>Kitchin and Lauriault describe a data assemblage as the systems and practices that shape how data is produced and used. Here, decisions about what contributors label, how GeoNames classifies records, and how the interface matches a query all shape what a reader can find. The Abu Dhabi–Sharjah reversal shows how changing a single inclusion rule can alter the geographic story. <a href="https://kitchin.org/wp-content/uploads/2020/02/towards-critical-data-studies-2018.pdf#page=6">Kitchin and Lauriault, <em>Toward Critical Data Studies</em>, pp. 8–9</a></p>
+  <p>The source describes a gazetteer. To estimate missing places or labels across the UAE, I would need to match this file with official gazetteers while distinguishing neighborhoods, settlements and historical spellings. Nahwa shows the cost of an absent alias for one search. It gives no estimate of how often readers encounter that problem.</p>
+  <p>I chose the UAE naming question and asked for two focused maps. Codex assisted with source research, drafting, data checks, Leaflet implementation and browser testing. The first draft made readers infer the results from dense points. I kept search as the opening action and made the record comparison available to readers who want to follow the evidence.</p>
+</section>
+
+      </article>
+    </div>
+
+    <section class="wide downloads" id="downloads" aria-labelledby="download-title">
+      <div>
+        <p class="eyebrow">Source files</p>
+        <h2 id="download-title">Check the records.</h2>
+        <p>GeoNames UAE download, retrieved 10 December 2026. Files include records with and without an Arabic-script label.</p>
+      </div>
+      <ul id="downloads-list">
+        <li><a href="../assets/assignment-4/data/uae-populated-places.csv" download>Mapped records <small>CSV</small></a></li>
+        <li><a href="../assets/assignment-4/data/summary.json" download>Counts behind the charts <small>JSON</small></a></li>
+        <li><a href="../assets/assignment-4/data/data-dictionary.csv" download>Column definitions <small>CSV</small></a></li>
+        <li><a href="../assets/assignment-4/data/method.md" download>Reproduction method <small>MD</small></a></li>
+        <li><a href="../assets/assignment-4/data/source/AE.zip" download>Original GeoNames snapshot <small>ZIP</small></a></li>
+        <li><a href="../assets/assignment-4/processing/build_data.py" download>Data builder <small>PY</small></a></li>
+        <li><a href="../assets/assignment-4/data/source/uae-admin1.tsv" download>Emirate code lookup <small>TSV</small></a></li>
+        <li><a href="../assets/assignment-4/data/source/populated-place-codes.tsv" download>Feature code lookup <small>TSV</small></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="../index.html#assignments">Back to selected work</a><span>Data &amp; Human Space · Fall 2026</span></footer>
+</body>
+</html>

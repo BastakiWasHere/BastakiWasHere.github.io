@@ -1,0 +1,12 @@
+Independent Codex review. Exact inherited model variant unavailable in reviewer tool metadata.
+
+Brief
+Open the instructor’s draft maps of Indian place-name suffixes and UAE topographic vocabulary. Critique their visual hierarchy, legibility, search, touch and keyboard behavior, and what their legends or popups say about source data. Verify actual behavior if possible; distinguish what you inspected and potential improvements. Give two concrete ideas to carry into a map of Arabic-script name coverage.
+
+I inspected both supplied HTML files and loaded them in Chromium at 1,400 and 390 CSS pixels. I checked Tab navigation and tested the UAE divider with a mouse. The phone findings describe viewport emulation.
+
+India. The color-coded suffix toggles and named linguistic strands establish a clear organizing idea. At 390 pixels, the always-open layer box covered part of the title, while the lower legend took up much of the map. Layer counts label points drawn and the legend gives larger category totals, with both denominators explained only in the title box. The popups report a name, suffix, strand, and population, with no record ID. I could tab to the layer controls. I found no place-name search or keyboard route to the canvas point popups in the page code. The denser colors and overlapping circles make it difficult to inspect a single point at the country scale.
+
+UAE. The partition between water and landform terms makes the comparison immediate. The sidebar pairs names, counts, colors, and definitions, and popups add an emirate and feature code. The HTML implements mouse and touch handling for the divider. The mouse drag and reset worked on desktop, but the divider has no keyboard focus or arrow-key handler. At 390 pixels the fixed 340-pixel sidebar left only 50 pixels for the map. I found no name search or clickable source ID in the page code.
+
+Two ideas for a script-coverage map. First, put a short symbol-and-count key outside the map, and label counts with their scope, such as records in the selected emirate. Let that key stack above or below the map on a phone. Second, give readers a labeled Arabic- and Latin-script search with keyboard-selectable results. Pair each result with its stored spellings and a GeoNames record link, and explain a missing label in the result itself.

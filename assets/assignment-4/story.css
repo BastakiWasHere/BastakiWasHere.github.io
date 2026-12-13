@@ -1,0 +1,174 @@
+.story-page .site-header,
+.story-name-page .site-header {
+  border-color:var(--line);
+}
+
+.story-page .hero {
+  padding:0;
+  border-bottom:1px solid var(--line);
+  background:#f3f1e9;
+}
+
+.story-hero {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(250px,.82fr);
+  align-items:center;
+  gap:clamp(28px,6vw,92px);
+  padding-block:clamp(24px,2.4vw,37px);
+}
+
+.story-hero h1 {
+  max-width:13ch;
+  margin-bottom:16px;
+  font-size:clamp(3.25rem,6.3vw,5.75rem);
+  line-height:.92;
+  letter-spacing:-.065em;
+}
+
+.story-hero h1 em { display:block }
+.story-hero .hero-copy { max-width:44ch }
+.story-hero .eyebrow { margin-bottom:12px }
+.story-actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px 17px; margin-top:19px }
+.story-actions a {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  padding:8px 0;
+  font:750 .86rem/1.4 var(--ui);
+  text-decoration:none;
+}
+.story-actions .story-primary {
+  padding-inline:14px;
+  border:1px solid var(--teal);
+  border-radius:4px;
+  background:var(--teal);
+  color:var(--white);
+}
+.story-primary:hover { filter:brightness(.90) }
+.story-secondary:hover,.story-map-link:hover { text-decoration:underline }
+
+.hero-search-example {
+  padding:clamp(14px,2.5vw,27px);
+  border:1px solid var(--line);
+  border-top:3px solid var(--teal);
+  border-radius:4px;
+  background:var(--white);
+}
+.hero-example-links { display:grid; grid-template-columns:1fr 1fr; gap:7px }
+.hero-example-links a {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:4px;
+  min-height:44px;
+  padding:7px 10px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  font:720 .94rem/1.35 var(--ui);
+  text-decoration:none;
+}
+.hero-example-links a:hover { background:var(--teal-light); border-color:var(--teal) }
+.hero-example-links [lang=ar] { font-size:1.13rem }
+.hero-search-example > p:last-child {
+  margin:9px 0 0;
+  color:var(--muted);
+  font:620 .78rem/1.45 var(--ui);
+}
+
+.story-page .atlas { padding-top:clamp(19px,2.6vw,33px) }
+.story-page .atlas-top { align-items:end; gap:5px 20px }
+.story-map-link { font:750 .8rem/1.4 var(--ui); padding:6px 0; text-decoration:none }
+
+.story-body {
+  display:grid;
+  grid-template-columns:155px minmax(0,760px);
+  gap:clamp(28px,5vw,72px);
+  justify-content:center;
+  align-items:start;
+  max-width:1110px;
+  width:calc(100% - 36px);
+  margin:clamp(32px,6vw,76px) auto;
+}
+.story-contents { position:sticky; top:18px; display:block; border-top:2px solid var(--teal); padding-top:12px }
+.story-contents p { margin-bottom:5px }
+.story-contents ul { list-style:none; margin:0; padding:0 }
+.story-contents a {
+  display:block;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  font:680 .82rem/1.4 var(--ui);
+  text-transform:none;
+  letter-spacing:0;
+}
+.story-contents a:hover { color:var(--teal) }
+.story-body .reading { width:100%; margin:0; max-width:none; font-size:clamp(1.04rem,1.36vw,1.15rem) }
+.story-body .reading > section { scroll-margin-top:20px }
+.story-body .reading > section + section { border-top:1px solid var(--line); padding-top:25px; margin-top:28px }
+.story-body .reading h2 { max-width:24ch }
+.story-body .reading h3 { font-size:1.12rem }
+.story-body .reading details summary { display:list-item; min-height:40px; padding:8px 4px }
+.story-body .reading details[open] > summary { color:var(--teal) }
+.story-body .reading .tiles { gap:1px; overflow:hidden; background:var(--line); border-radius:4px }
+.story-body .reading .tiles div + div { border-left:0 }
+.story-body .reading .tiles div { padding:16px clamp(10px,2vw,21px) }
+.story-body .reading .tiles span { display:block; margin-top:5px }
+.story-body .reading .chart,.story-body .reading .cohort-chart { border-radius:4px }
+.coverage-figure figcaption { margin-bottom:9px }
+.coverage-figure figcaption strong { display:block; color:var(--ink); font-size:.96rem }
+.coverage-figure figcaption span { display:block; margin-top:2px }
+.story-body .reading .design-versions { gap:16px }
+.story-body .reading .design-versions img { border-radius:4px }
+.story-body .reading .design-versions a:focus-visible { outline-offset:4px }
+
+.story-page .downloads {
+  align-items:start;
+  grid-template-columns:minmax(220px,.62fr) minmax(0,1.38fr);
+  padding-bottom:clamp(30px,5vw,56px);
+}
+.story-page #downloads-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+}
+.story-page #downloads-list li { padding:0; border:0 }
+.story-page #downloads-list a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:52px;
+  height:100%;
+  padding:7px 10px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--white);
+  text-decoration:none;
+}
+.story-page #downloads-list a:hover { border-color:var(--teal); background:var(--teal-light) }
+.story-page #downloads-list small { margin:0; font:500 .66rem/1.25 var(--mono); white-space:nowrap }
+.story-page .site-footer,.story-name-page .site-footer { flex-wrap:wrap; gap:6px 18px }
+.story-name-page .atlas { padding-top:clamp(22px,3vw,42px) }
+.story-name-page .names-title { margin-bottom:15px; border-left:3px solid var(--teal); padding-left:clamp(12px,1.6vw,22px) }
+
+@media(max-width:760px) {
+  .story-hero { grid-template-columns:minmax(0,1fr); gap:12px; padding-block:20px 17px }
+  .story-hero h1 { font-size:clamp(3.05rem,11vw,4.72rem) }
+  .story-actions { margin-top:13px; column-gap:12px }
+  .story-hero .hero-search-example { display:none }
+  .story-body { grid-template-columns:minmax(0,1fr); gap:19px }
+  .story-contents { position:static; padding-top:5px }
+  .story-contents ul { display:flex; gap:4px 11px; flex-wrap:wrap }
+  .story-contents a { padding:7px 0; font-size:.76rem }
+  .story-body .reading > section + section { margin-top:22px; padding-top:20px }
+  .story-page .downloads { grid-template-columns:minmax(0,1fr) }
+}
+
+@media(max-width:460px) {
+  .story-actions a { font-size:.76rem; gap:4px }
+  .story-actions .story-primary { padding-inline:8px }
+  .hero-example-links a { font-size:.88rem }
+  .story-page #downloads-list { grid-template-columns:minmax(0,1fr) }
+  .story-body .reading .cohort-row strong { font-size:.66rem }
+}
